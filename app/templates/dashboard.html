@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card glassmorphism">
+        <h3>Total Requests</h3>
+        <p class="stat-number text-gradient">{{ total_requests }}</p>
+    </div>
+    <div class="stat-card glassmorphism">
+        <h3>Allowed Requests</h3>
+        <p class="stat-number text-success">{{ total_allowed }}</p>
+    </div>
+    <div class="stat-card glassmorphism">
+        <h3>Blocked Requests</h3>
+        <p class="stat-number text-danger">{{ total_blocked }}</p>
+    </div>
+</div>
+
+<div class="charts-grid">
+    <div class="chart-container glassmorphism">
+        <h3>Traffic Overview</h3>
+        <canvas id="trafficChart"></canvas>
+    </div>
+    <div class="chart-container glassmorphism">
+        <h3>Top Endpoints</h3>
+        <ul>
+            {% for endpoint in top_endpoints %}
+                <li><strong>{{ endpoint.endpoint }}</strong>: {{ endpoint.count }} requests</li>
+            {% endfor %}
+            {% if not top_endpoints %}
+                <li>No data available</li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('trafficChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Allowed', 'Blocked'],
+            datasets: [{
+                data: [{{ total_allowed }}, {{ total_blocked }}],
+                backgroundColor: ['#10b981', '#ef4444'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+</script>
+{% endblock %}

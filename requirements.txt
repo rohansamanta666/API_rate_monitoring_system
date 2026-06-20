@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg2-binary
+redis
+pyjwt
+passlib
+bcrypt
+jinja2
+pytest
+httpx
+python-dotenv
+python-multipart
+email-validator
+fakeredis
+pytest-cov
